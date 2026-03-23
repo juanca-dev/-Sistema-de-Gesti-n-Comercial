@@ -1,0 +1,24 @@
+<?php  if ( ! defined('BASEPATH')) exit('No direct script access allowed');
+class Proveedor extends CI_Controller{ 
+  function __construct(){
+    parent::__construct();
+    if(!@$this->session->userdata('logged_user')->cUsuUsuario){          
+            redirect ('login');     
+    }
+    $this->load->model('seguridad/Constante_model');
+  }
+  function index(){     
+     $this->load->view('plantilla/intranet/header');
+     $this->load->view('plantilla/intranet/aside'); 
+     $data['titulo'] =array('Comercial y Ventas','Gestión de Compras','Proveedor'); 
+     $this->load->view('plantilla/intranet/section_start',$data); 
+     $data['TipoContribuyente']=$this->Constante_model->ListConstante_By_nConCodigo(1030);
+     $data['EstadoContribuyente']=$this->Constante_model->ListConstante_By_nConCodigo(1031);
+     $this->load->view('compra/proveedor/proveedor_index',$data);
+     $this->load->view('plantilla/intranet/section_end'); 
+     $this->load->view('msg_modal'); 
+     $data['script'] =array('compra/jsManProveedor.js');
+     $this->load->view('plantilla/intranet/footer',$data);
+   } 
+}
+?>
